@@ -9,20 +9,19 @@ module tb_mips_top;
     wire [31:0] wd_dm;
     wire [31:0] rd_dm;
     wire [31:0] DONT_USE;
+
+    wire halted;
     
     integer i;
     
     mips_top DUT (
             .clk            (clk),
             .rst            (rst),
-            .we_dm          (we_dm),
-            .ra3            (5'h0),
-            .pc_current     (pc_current),
-            .instr          (instr),
-            .alu_out        (alu_out),
-            .wd_dm          (wd_dm),
-            .rd_dm          (rd_dm),
-            .rd3            (DONT_USE)
+
+            .ra3            (5'd2),
+            .rd3            (DONT_USE),
+            
+            .halted         (halted)
         );
     
     task tick; 
@@ -41,10 +40,11 @@ module tb_mips_top;
     endtask
     
     initial begin
+        clk = 1'b0;
         $dumpfile("mips.vcd");
         $dumpvars(0, tb_mips_top);
         reset;
-        while(pc_current != 32'h88) tick;
+        while(halted != 1'b1) tick;
         $finish;
     end
 

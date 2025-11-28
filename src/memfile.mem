@@ -1,22 +1,27 @@
-201d0030
-20040004
-0c000005
-00408020
-08000016
-23bdfff8
-afa40004
-afbf0000
-20080002
-0088402a
-11000003
-20020001
-23bd0008
-03e00008
-2084ffff
-0c000005
-8fbf0000
-8fa40004
-23bd0008
-00820019
-00001012
-03e00008
+// main:
+201d0030 // addi $sp, $0, 48 
+20040004 // addi $a0, $0, 4 # set arg
+0c000005 // jal factorial # compute the factorial
+00408020 // add $s0, $v0, $0 # move result into $s0
+08000016 // j end
+// factorial:
+23bdfff8 // addi $sp, $sp, -8 # make room on stack
+afa40004 // sw $a0, 4($sp) # store $a0
+afbf0000 // sw $ra, 0($sp) # store $ra
+20080002 // addi $t0, $0, 2 # $t0 = 2
+0088402a // slt $t0, $a0, $t0 # a <= 1 ?
+11000003 // beq $t0, $0, else # no - goto else
+20020001 // addi $v0, $0, 1 # yes - return 1
+23bd0008 // addi $sp, $sp, 8 # restore $sp
+03e00008 // jr $ra # return
+// else: 
+2084ffff // addi $a0, $a0, -1 # n = n - 1
+0c000005 // jal factorial # recursive call
+8fbf0000 // lw $ra, 0($sp) # restore $ra
+8fa40004 // lw $a0, 4($sp) # restore $a0
+23bd0008 // addi $sp, $sp, 8 # restore $sp
+00820019 // multu $a0, $v0 # n * factorial(n-1)
+00001012 // mflo $v0 # mv result into $v0
+03e00008 // jr $ra
+// end:
+FFFFFFFF // halt

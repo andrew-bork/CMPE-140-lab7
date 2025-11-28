@@ -6,6 +6,12 @@ TARGET:=src/testbench/tb_mips_top.v
 
 .PHONY: all gtkwave
 
+# %: bin ${SRCS}
+# 	@echo "Building..."
+# 	iverilog -o ./bin/mips -S $% ${SRCS}
+# 	@echo "Built"
+
+
 bin/mips: bin ${SRCS}
 	@echo "Building..."
 	iverilog -o ./bin/mips ${SRCS}

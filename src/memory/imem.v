@@ -1,5 +1,5 @@
 module imem (
-        input  wire [5:0]  a,
+        input  wire [31:0]  a,
         output wire [31:0] y
     );
 
@@ -9,6 +9,6 @@ module imem (
         $readmemh ("memfile.mem", rom);
     end
 
-    assign y = rom[a];
+    assign y = rom[a[7:2]];
     
 endmodule
